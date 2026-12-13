@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BSBE Student Portal · IIT Guwahati</title>
+<style>
+:root{--bg:#fff;--alt:#f4f6f9;--card:#fff;--tx:#0f1b2a;--mu:#44546a;--pr:#0a2f6b;--on:#fff;--bd:#c5cfdb;--t1bg:#dce6f8;--t1fg:#0a2a5e;--t2bg:#fdebc8;--t2fg:#6b3600;--fc:#b35900;--tg:#eef1f5;--ac:#e69f00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:3.6rem}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--pr)}
+:focus-visible{outline:3px solid var(--fc);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.6rem 1rem;z-index:20}
+.skip:focus{left:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 1.25rem}
+header{background:#fff;border-bottom:1px solid var(--bd)}
+.lg{padding-top:1.2rem;padding-bottom:.4rem}
+.brand{display:flex;align-items:center;gap:1rem}
+.brand img{width:104px;height:104px;flex:none}
+@media(max-width:600px){.brand img{width:76px;height:76px}}
+.lg2{display:block;width:100%;height:auto}
+.hero{padding-top:2rem;padding-bottom:3.2rem}
+.sub2{margin-top:-1rem;max-width:none}
+.eyebrow{margin:0 0 .6rem;font-weight:700;color:var(--pr);font-size:.85rem;letter-spacing:.07em;text-transform:uppercase}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.01em}
+.sub{margin:0 0 1.5rem;max-width:none;font-size:1.15rem;color:var(--mu)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--pr)}
+.b1{background:var(--pr);color:var(--on)}
+.b2{background:#fff;color:var(--pr)}
+.btn:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--bd)}
+nav ul{list-style:none;margin:0 auto;padding:0 1rem;display:flex;gap:1.5rem;flex-wrap:wrap;max-width:1280px;align-items:center}
+nav a{display:block;padding:.75rem 0;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--pr)}
+section{padding:3.5rem 0}
+#courses{background:var(--alt)}
+#find{background:#fff;border-top:1px solid var(--bd)}
+#contact{border-top:1px solid var(--bd)}
+/* achievements */
+#ach{background:var(--alt);border-top:1px solid var(--bd)}
+.agrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem}
+.ac{--c:var(--pr);background:#fff;border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:12px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.3rem;height:100%}
+.ac .cat{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.ac h3{margin:0;font-size:1.15rem;line-height:1.3}
+.ac .who{margin:.5rem 0 0;font-weight:700}
+.ac .ev{margin:0;color:var(--mu);font-size:.92rem}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 1.6rem}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;counter-reset:w}
+.why div{border-top:3px solid var(--tx);padding-top:1rem}
+.why h3{margin:0 0 .4rem;font-size:1.15rem}
+.why h3::before{counter-increment:w;content:"0" counter(w);display:block;font-size:.9rem;color:var(--pr);margin-bottom:.3rem}
+.why p{margin:0;color:var(--mu)}
+
+.lead{margin:-.6rem 0 1rem;max-width:none;font-size:1.1rem;color:var(--mu)}
+.lead+.lead{margin-top:0;margin-bottom:1.8rem}
+.proof{list-style:none;margin:0 0 2.4rem;padding:1.2rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.4rem 2rem;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.proof li{font-size:.95rem;color:var(--mu);line-height:1.35}
+.proof strong{display:block;font-size:2.6rem;line-height:1;color:var(--pr);margin-bottom:.2rem}
+.whyfoot{margin:2rem 0 0;font-size:1.05rem}
+.proof+.cg,.why+.whyfoot{margin-top:1.6rem}
+.why{margin-bottom:.4rem}
+.why p{font-size:.95rem}
+/* courses offered */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.4rem;align-items:start}
+.cc{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.cc h3{margin:0;padding:1.6rem 1.2rem .8rem;color:#fff;font-size:1.4rem;line-height:1.2;display:flex;justify-content:space-between;align-items:flex-end;gap:.6rem;flex-wrap:wrap}
+.cc h3 span{font-size:.85rem;font-weight:600;opacity:.92}
+.cc.th1 h3{background:#0a2f6b}.cc.th2 h3{background:#06783D}.cc.th3 h3{background:#a85200}.cc.th4 h3{background:#6b2fa0}.cc.th5 h3{background:#00758a}.cc.th6 h3{background:#8a1f4b}.cc.th7 h3{background:#3d5a80}
+.thrust .cc h3{font-size:1.2rem;min-height:5.4rem;align-items:flex-end}
+.thrust .cd{margin:0;padding:1rem 1.2rem .6rem;font-size:.97rem;line-height:1.55;color:var(--tx)}
+.thrust .cf{margin:0;padding:0 1.2rem 1.2rem;font-size:.9rem;line-height:1.5;color:var(--mu)}
+.thrust{margin-bottom:.4rem;align-items:stretch}
+.cc.k1 h3{background:#c8141c}.cc.k2 h3{background:#111}.cc.k3 h3{background:#0b5fc2}
+.cc ul{list-style:none;margin:0;padding:.3rem 1.2rem .6rem}
+.cc li{padding:.6rem 0;border-bottom:1px solid var(--bd);font-size:.97rem;line-height:1.4}
+.cc li:last-child{border-bottom:0}
+.cnote{margin:1.4rem 0 0;max-width:none;color:var(--mu);font-size:1rem}
+.stats{list-style:none;margin:0 0 1.8rem;padding:0;display:flex;flex-wrap:wrap;gap:1.5rem 3rem}
+.stats li{color:var(--mu);font-size:.95rem}
+.stats strong{display:block;font-size:3rem;line-height:1;color:var(--tx)}
+.stats .track{margin:.3rem 0}
+.filters{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:1rem;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.8rem;align-items:end;box-shadow:0 2px 8px rgba(15,27,42,.08)}
+@media(max-width:760px){.filters{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.2rem}
+input,select,button{font:inherit;color:var(--tx);background:#fff;border:2px solid var(--mu);border-radius:8px;padding:.55rem .6rem;width:100%;min-height:44px}
+button{width:auto;cursor:pointer}
+#clr{background:var(--pr);color:var(--on);border-color:var(--pr);font-weight:700}
+#count{margin:1.2rem 0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:1.2rem;list-style:none;padding:0;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.2rem;height:100%;display:flex;flex-direction:column;gap:.6rem}
+.top{display:flex;gap:.8rem;align-items:center}
+.photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--bd);background:var(--tg);flex:none}
+.card h3{margin:.2rem 0 0;font-size:1.2rem;line-height:1.25}
+.track{display:inline-block;border-radius:4px;padding:0 .55rem;font-size:.85rem;font-weight:700;border:2px solid}
+.t1{background:var(--t1bg);color:var(--t1fg);border-color:var(--t1fg)}
+.t2{background:var(--t2bg);color:var(--t2fg);border-color:var(--t2fg);border-style:dashed}
+.proj{font-weight:700;margin:0}
+.pj+.pj{margin-top:.7rem}
+.desc{margin:0;color:var(--mu);font-size:.95rem}
+dl{margin:0;font-size:.9rem;border-top:1px solid var(--bd);padding-top:.4rem}
+dt{font-weight:700;margin-top:.5rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+dd{margin:.2rem 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{border:1px solid var(--bd);border-radius:999px;padding:.05rem .65rem;font-size:.85rem;background:var(--tg);min-height:0;font-weight:400}
+.tag:hover{border-color:var(--pr);text-decoration:underline}
+.cv{margin-top:auto;display:block;padding:.6rem .9rem;background:var(--pr);color:var(--on);border-radius:8px;font-weight:700;text-decoration:none;text-align:center}
+.cv:hover{text-decoration:underline}
+.empty{padding:1rem;background:#fff;border:2px dashed var(--bd);border-radius:8px}
+.cg{font-size:1.1rem;margin:1.8rem 0 .7rem}
+.cgh{font-size:1.4rem;margin:2.2rem 0 .4rem;padding-top:1.4rem;border-top:1px solid var(--bd)}
+#contact .eyebrow+h2+.cgh{border-top:0;padding-top:0;margin-top:0}
+.cgp{margin:0 0 1rem;font-size:1.02rem}
+.ccd3{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.ctc{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.ctc .card{gap:.25rem}
+.ctc p{margin:0;word-break:break-word}
+.role{font-weight:700;color:var(--mu);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.cn{font-size:1.15rem;font-weight:700}
+.cta{background:var(--pr);color:#fff;padding:3.2rem 0}
+.cta h2{margin:0 0 .6rem}
+.cta p{margin:0 0 1.4rem;max-width:none;font-size:1.1rem}
+.cta .btn{background:#fff;color:var(--pr);border-color:#fff}
+footer{background:#0a1f45;color:#fff;padding:2.5rem 0 1.5rem;font-size:.95rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:2rem}
+@media(max-width:700px){.fg{grid-template-columns:1fr}}
+footer h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;margin:0 0 .6rem;color:#f0b070}
+footer p{margin:0}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:.35rem 0}
+footer a{color:#fff}
+.copy{margin-top:2rem;border-top:1px solid #3a4d62;padding-top:1rem;font-size:.85rem;color:#c5d0dc}
+.more{margin-top:.4rem;font-size:.85rem}
+.more summary{cursor:pointer;color:var(--pr);font-weight:600;padding:.2rem 0}
+.more .tags{margin-top:.4rem}
+.panes{display:flex;flex-direction:column;gap:2.6rem}
+.col{min-width:0;padding-top:.8rem;border-top:4px solid;scroll-margin-top:5rem}
+@media(min-width:900px){.col{scroll-margin-top:9rem}}
+.col.c1{border-color:var(--t1fg)}
+.col.c2{border-color:var(--t2fg)}
+.ph{margin:0 0 .2rem;font-size:1.25rem;line-height:1.3;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.pc{margin:0 0 1rem;color:var(--mu);font-size:.9rem;font-weight:600}
+.col-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:1.2rem;align-items:stretch}
+.col-list>li{display:flex}
+.col-list .card{height:auto;width:100%}
+.col-list .empty{grid-column:1/-1}
+.col-list .rel{grid-column:1/-1;margin-top:.4rem;padding-top:.8rem;border-top:2px dashed var(--bd);font-weight:700;color:var(--mu)}
+.col-list .rel span{font-weight:400;font-size:.9rem;margin-left:.4rem}
+.rm{border:0;background:none;color:var(--pr);font-weight:600;font-size:.9rem;padding:.2rem 0;min-height:0;text-decoration:underline;cursor:pointer}
+.xp{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+[hidden]{display:none!important}
+
+/* solid translucent hero band */
+.heroband{background:rgba(10,47,107,.10);border-top:1px solid var(--bd)}
+/* justified long-form text */
+.desc,.why p,.lead,.cgp,.whyfoot,footer p,.proof li,.cnote{text-align:left;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+.copy{text-align:left}
+address.copy{line-height:1.7}
+.brand strong{display:block;font-size:1.7rem;line-height:1.2;color:var(--pr)}.brand span{display:block;font-size:1.25rem;font-weight:600;color:var(--mu)}.meta{margin:0;color:var(--mu);font-size:.85rem}
+</style></head>
+<body>
+<a class="skip" href="#mdd">Skip to candidates</a>
+<header>
+<div class="wrap lg"><div class="brand"><img src="IITG_logo.png" alt="IIT Guwahati logo" width="104" height="104"><div><strong>Department of Biosciences and Bioengineering</strong><span>Indian Institute of Technology Guwahati</span></div></div></div>
+<div class="heroband">
+<div class="wrap hero">
+<h1>M.Tech Student Portal · Batch 2025-2027</h1>
+<p class="sub">Meet our Biotechnology and Bioengineering candidates.</p>
+<p class="sub sub2"><strong>Specializations: Biotechnology and Bioengineering.<br>Batch: 2025-2027.</strong></p>
+<div class="btns"><a class="btn b1" href="#find">Browse candidates</a><a class="btn b2" href="#contact">Contact</a></div>
+</div>
+</div>
+</header>
+<nav aria-label="Page sections"><ul><li><a href="#why">Why hire us?</a></li><li><a href="#courses">Courses offered</a></li><li><a href="https://iitg.ac.in/ccd/index.html" target="_blank" rel="noopener">CCD official page</a></li><li><a href="https://www.iitg.ac.in/biotech/" target="_blank" rel="noopener">BSBE official page</a></li><li><a href="#find">Find candidates</a></li><li><a href="#ach">Achievements</a></li></ul></nav>
+<main>
+<section id="why"><div class="wrap">
+<h2 style="color: #fc5603; font-size: 48px;">Why BSBE?</h2>
+<h2 style="color: #06783D;"> Hire people who can take an idea from the bench to the product.</h2>
+<p class="lead">Established in 2002, the Department of Biosciences and Bioengineering (BSBE) at IIT Guwahati is the only department of its kind in North-Eastern India. Life sciences and engineering are taught together here, so our graduates think like biologists and build like engineers.</p>
+<p class="lead">With 38 faculty members working across biochemical engineering, tissue engineering, computational biology, cancer biology, infectious diseases and proteomics, our M.Tech students train in modern laboratories and complete a full research project before they graduate. They arrive ready to contribute from day one, not just to learn.</p>
+ 
+<h3 class="cg">What our candidates bring</h3>
+<ul class="proof" id="proof" aria-label="What our candidates bring"></ul>
+<h3 class="cg">Research thrust areas</h3>
+<div class="cgrid thrust">
+<div class="cc th1" role="region" aria-labelledby="h-th1"><h3 id="h-th1">Bioprocess Engineering and Industrial Biotechnology</h3><p class="cd">Enzyme and microbial technology, fermentation, biofuels and metabolic engineering, with a focus on scalable, sustainable processes for industry.</p><p class="cf"><strong>Where it fits:</strong> Biomanufacturing, biopharma production, bioenergy and environmental sectors.</p></div>
+<div class="cc th7" role="region" aria-labelledby="h-th7"><h3 id="h-th7">Computational Biology and Bioinformatics</h3><p class="cd">Genomics and sequence analysis, structural biology, molecular dynamics simulation, systems biology and data-driven modelling, used to understand biological systems and speed up drug discovery.</p><p class="cf"><strong>Where it fits:</strong> Bioinformatics and data science roles in pharma, genomics and healthtech companies.</p></div>
+<div class="cc th2" role="region" aria-labelledby="h-th2"><h3 id="h-th2">Molecular Biology, Biotechnology and Human Health</h3><p class="cd">Cancer biology, stem cells, immunology, RNA biology, genomics and proteomics, aimed at understanding disease and developing new therapies and diagnostics.</p><p class="cf"><strong>Where it fits:</strong> Pharma and biotech R&amp;D, clinical research and healthcare companies.</p></div>
+<div class="cc th3" role="region" aria-labelledby="h-th3"><h3 id="h-th3">Bioengineering, Biomaterials and Computational Biology</h3><p class="cd">Tissue engineering, biomaterials, nanobiotechnology, systems biology and AI-enabled biomedical technologies that combine engineering with the life sciences.</p><p class="cf"><strong>Where it fits:</strong> Medical devices, healthcare analytics, bioinformatics and data-driven biotech.</p></div>
+<div class="cc th4" role="region" aria-labelledby="h-th4"><h3 id="h-th4">Infectious Diseases and Vaccine Development</h3><p class="cd">Host–pathogen interaction, virology, malaria and bacterial infection biology, including work on antivirals and vaccine candidates.</p><p class="cf"><strong>Where it fits:</strong> Vaccine and biologics companies, diagnostics firms and public-health research.</p></div> 
+<div class="cc th5" role="region" aria-labelledby="h-th5"><h3 id="h-th5">Diagnostics and Biosensors</h3><p class="cd">Biosensors, biorecognition elements and point-of-care detection for conditions such as heart attack, malaria and metabolic markers.</p><p class="cf"><strong>Where it fits:</strong> Diagnostics, medical technology and healthtech start-ups.</p></div>
+</div>
+<p class="whyfoot">Ready to meet them? <a href="#find">Browse candidates</a> or <a href="#contact">contact the placement team</a>.</p>
+</div></section>
+
+<section id="courses"><div class="wrap">
+<h2>Courses offered</h2>
+<p class="lead">The M.Tech curriculum balances classroom instruction with hands-on laboratory work on modern instrumentation. It is built from three groups of courses.</p>
+<div class="cgrid">
+<div class="cc k1" role="region" aria-labelledby="h-core"><h3 id="h-core">Core courses <span>10 courses</span></h3><ul>
+<li>Bioprocess Instrumentation and Control</li><li>Bioinformatics</li><li>Computational Biology</li><li>Biological Data Analysis</li><li>Bio-reaction Engineering</li><li>Quantitative Biology</li><li>Advanced Bioengineering</li><li>Genetic Engineering</li><li>Metabolic Engineering</li><li>Cell and Molecular Biology</li></ul></div>
+<div class="cc k2" role="region" aria-labelledby="h-elec"><h3 id="h-elec">Electives <span>10 courses</span></h3><ul>
+<li>Biosensors</li><li>Biomaterials</li><li>Systems Biology</li><li>Neural Imaging and Signal Systems</li><li>Drug Design and Discovery</li><li>Advanced Process Control</li><li>Proteomics: Methods and Applications</li><li>Nano-Biotechnology</li><li>CRISPR-based Genome Editing</li><li>Tissue Engineering and Regenerative Medicines</li></ul></div>
+<div class="cc k3" role="region" aria-labelledby="h-lab"><h3 id="h-lab">Laboratory courses <span>10 courses</span></h3><ul>
+<li>Basic Programming Lab</li><li>Computing Laboratory</li><li>Biochemical Engineering Laboratory</li><li>Applied Biology and Bio-engineering Lab</li><li>Biochemistry Laboratory</li><li>Analytical Biotechnology Lab</li><li>Basic Electronics Laboratory</li><li>Applied Bioengineering Lab</li><li>Molecular Biology &amp; Genetic Engineering Lab</li><li>Experimental Techniques in Bioengineering</li></ul></div>
+</div>
+<p class="cnote">Core courses build the shared foundation in biology and engineering, electives let students specialise in areas such as biosensors, drug discovery or genome editing, and laboratory courses give them practical training in the techniques recruiters look for.</p>
+</div></section>
+
+<section id="find"><div class="wrap">
+<h2>Find candidates</h2>
+<form class="filters" role="search" aria-label="Candidate search" onsubmit="return false">
+<div><label for="q">Search name, project, description or keyword</label><input id="q" type="search" placeholder="e.g. cancer biology, fermentation, nanobiotechnology" autocomplete="off"></div>
+<div><label for="kw">Area of interest (keyword)</label><input id="kw" list="kwl" placeholder="Type or pick a keyword" autocomplete="off"><datalist id="kwl"></datalist></div>
+<div><label for="ba">Batch</label><select id="ba"><option value="2025-2027" selected>2025-2027</option></select></div>
+<button type="button" id="clr">Clear filters</button>
+</form>
+<p id="count" role="status" aria-live="polite"></p>
+<div class="panes" id="panes">
+<div class="col c1" id="bt" role="region" aria-labelledby="h-bt"><h3 class="ph" id="h-bt"><span class="track t1">◆ BT</span> M.Tech in Biotechnology</h3><p class="pc" id="cnt-bt"></p><ul class="col-list" id="res-bt"></ul></div>
+<div class="col c2" id="be" role="region" aria-labelledby="h-be"><h3 class="ph" id="h-be"><span class="track t2">● BE</span> M.Tech in Bioengineering</h3><p class="pc" id="cnt-be"></p><ul class="col-list" id="res-be"></ul></div>
+</div>
+</div></section>
+</main>
+<section id="ach"><div class="wrap">
+<h2>Achievements by batch 2025-2027</h2>
+<p class="lead">Awards, publications, fellowships and other milestones from our M.Tech batch.</p>
+<ul class="agrid" id="agrid" aria-label="Batch achievements"></ul>
+</div></section>
+
+<section id="contact">
+<div class="wrap"> 
+<h2>Contact us</h2><h3 class="cgh">Centre for Career Development (CCD)</h3>
+<p class="sub cgp">To schedule pre-placement talks, written tests, group discussions and interviews, please contact the CCD.</p>
+<h3 class="cg">Official recruiter website details</h3>
+<ul class="grid ctc ccd3">
+<li class="card"><p class="role">Placement</p><p class="cn">Pre-placement talks, tests and interviews</p><p>Recruiting from our department? The placement team assigns a student coordinator to your company.</p><p><a href="mailto:placement@iitg.ac.in">placement@iitg.ac.in</a></p><p><a href="https://iitg.ac.in/placements/auth/login/recruiter" target="_blank" rel="noopener">Recruiter placement portal</a></p></li>
+<li class="card"><p class="role">Internships</p><p class="cn">Internship offers and company enquiries</p><p>Interested in hiring interns? Reach the internship team.</p><p><a href="mailto:internship@iitg.ac.in">internship@iitg.ac.in</a></p><p><a href="https://iitg.ac.in/intern/auth/login/recruiter" target="_blank" rel="noopener">Recruiter internship portal</a></p></li>
+<li class="card"><p class="role">General enquiries</p><p class="cn">Centre for Career Development</p><p>For anything else about campus recruitment at IIT Guwahati.</p><p><a href="mailto:ccd@iitg.ac.in">ccd@iitg.ac.in</a></p><p><a href="tel:+913612582175">+91 3612582175</a></p><p><a href="https://iitg.ac.in/ccd/index.html" target="_blank" rel="noopener">CCD website</a></p></li>
+</ul>
+<h3 class="cgh">Department of Biosciences and Bioengineering (BSBE)</h3>
+<p class="sub cgp">To coordinate with us, or to know more about the department and its students, please contact the department team.</p>
+<div id="ct"></div></div></section>
+<footer><div class="wrap"><div class="fg">
+<div><h3>Centre for Career Development (CCD)</h3><p>CCD, IIT Guwahati, handles campus placements centrally and supports pre-placement talks, written tests, group discussions and interviews. <a href="https://iitg.ac.in/ccd/index.html" target="_blank" rel="noopener">iitg.ac.in/ccd</a></p></div>
+<div><h3>Explore</h3><ul><li><a href="#why">Why hire</a></li><li><a href="#courses">Courses offered</a></li><li><a href="#find">Find candidates</a></li><li><a href="#contact">Contact</a></li><li><a href="https://iitg.ac.in/ccd/index.html" target="_blank" rel="noopener">CCD website</a></li><li><a href="https://www.iitg.ac.in/bio/" target="_blank" rel="noopener">Department website</a></li></ul></div>
+<div><h3>Specializations</h3><ul><li>◆ BT: M.Tech in Biotechnology</li><li>● BE: M.Tech in Bioengineering</li></ul></div>
+</div><address class="copy" style="font-style:normal">Department of Biosciences and Bioengineering<br>Indian Institute of Technology Guwahati<br>Amingaon, North Guwahati, Guwahati, Assam 781039, India</address></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23cfdbe8'/%3E%3Ccircle cx='48' cy='36' r='16' fill='%23fff'/%3E%3Cpath d='M16 96c0-22 14-34 32-34s32 12 32 34z' fill='%23fff'/%3E%3C/svg%3E";
+// Candidate data from the Google Form sheet. k = keywords (comma separated). Add tr:"MDD" or tr:"RMSCT" to show the specialization.
+// ============================================================
+// STUDENT DATA — Batch 2025-2027
+// Each student is a separate block below.
+// TO ADD a student:  copy any block, paste at the end (before ];), edit the fields.
+// TO DELETE a student:  delete the whole block from // ===== Name ===== to the closing },
+// Fields: n=name, roll, e=email, b=batch, s=track (Biotechnology/Bioengineering),
+//         t=project title, d=project description, k=keywords array,
+//         ph=Google Drive photo ID, cv=Google Drive CV ID
+// ============================================================
+const R=[
+  // ========== Allan Amalan Jeffrin P ==========
+  {
+    "n": "Allan Amalan Jeffrin P",
+    "roll": "254106002",
+    "e": "allan.jeffrin@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Cloning and Expression of Chondroitinase",
+    "d": "Cloning of Chondroitinase native gene and expressing it in E.coli and optimizing the physical and chemical parameters for enhanced production.",
+    "k": [
+      "Molecular Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "1aX05plUQzTMn_cMv9xyymC0J37ZnJy3I",
+    "cv": "1NfOxLJcBPpn6F-hUmsJ5b3sQq394cxyH"
+  },
+
+  // ========== Anagha Bodkhe ==========
+  {
+    "n": "Anagha Bodkhe",
+    "roll": "254106003",
+    "e": "anagha.bodkhe@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "",
+    "d": "The research project focuses on the cloning, expression, purification and biochemical characterization of EbpB, an uncharacterized σ⁵⁴-dependent transcription factor from Leptospira interrogans. The study aims to investigate its DNA-binding activity, ATPase activity and structural properties to gain insights into its potential role in transcriptional regulation, pathogenicity and host adaptation.",
+    "k": [
+      "Nanobiotechnology",
+      "Fermentation Technology",
+      "Molecular Biology"
+    ],
+    "ph": "1e9HfXloNXdaPpKIQG0hhNjaaqqNl-6sX",
+    "cv": "1aSqPo_Dr0qQK25HwmJmFqEwRzPXsaUCd"
+  },
+
+  // ========== Angelin K Sunny ==========
+  {
+    "n": "Angelin K Sunny",
+    "roll": "254106101",
+    "e": "angelin.sunny@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Bioengineering",
+    "t": "EOG based assistive communication system for android devices-its an application for individuals who are not able to communicate voluntary movement.",
+    "d": "",
+    "k": [
+      "Fermentation Technology",
+      "Molecular Biology",
+      "Cancer Biology",
+      "Cell Biology",
+      "Genetic Engineering",
+      "Neuroengineering"
+    ],
+    "ph": "10upq1PcFSFXzx1AJhctjM0KTVcgYZMUs",
+    "cv": ""
+  },
+
+  // ========== Anjali Giri Goswami ==========
+  {
+    "n": "Anjali Giri Goswami",
+    "roll": "254106004",
+    "e": "anjali.goswami@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Protein-Nanoparticles from NDV for Drug Delivery Activity.",
+    "d": "The project focuses on the expression and purification of the Hemagglutinin-Neuraminidase (HN) protein of Newcastle Disease Virus (NDV) and exploring its potential application against Plasmodium falciparum, the malaria-causing parasite. The binding and localization of purified HN protein with P. falciparum-infected red blood cells (iRBCs) will be investigated using fluorescence-based techniques and colocalization studies. The study aims to evaluate its potential for targeting infected red blood cells and explore the feasibility of developing HN protein-based nanoparticles for targeted drug delivery in malaria.",
+    "k": [
+      "Nanobiotechnology",
+      "Molecular Biology",
+      "Cancer Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "1HgnfrJEMbO2NdVMcEtZf9BFhq9CYunNb",
+    "cv": "1wo57e5K1CZehUIfBO-_kKxK88mz0myrS"
+  },
+
+  // ========== Anshuman Dash ==========
+  {
+    "n": "Anshuman Dash",
+    "roll": "254106102",
+    "e": "d.anhuman@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Bioengineering",
+    "t": "Formulation of sustainable Nanocellulose based Smart Wound Healing Patch.",
+    "d": "A cellulose rich agricultural Biomass is implemented to produce sustainable cellulose.\nThen the cellulose converted to crystalline nanocellulose glycerol patch as the basis of wound healing patch.\nIncorporating a bioactive compound for the antimicrobial and antioxidant property for faster wound healing treatment.",
+    "k": [
+      "Nanobiotechnology",
+      "Molecular Biology",
+      "Cancer Biology"
+    ],
+    "ph": "1PCtVLfeB4rA95sSp7W7tmYuNU-eWWrEV",
+    "cv": "1B9vOZsSlVklrgTrNwYPLBp5vzQOg2LDe"
+  },
+
+  // ========== Arifa  P V ==========
+  {
+    "n": "Arifa  P V",
+    "roll": "254106006",
+    "e": "arifa.pv@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Whey-based bioprocess for immobilised lactic acid bacterial starter development with bacterial cellulose for  fermented milk production.",
+    "d": "",
+    "k": [
+      "Molecular Biology",
+      "Cancer Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "1A8WRwWK-uJeo4gbQ4F19xcVV5DWM0mKu",
+    "cv": ""
+  },
+
+  // ========== Arkadip Das ==========
+  {
+    "n": "Arkadip Das",
+    "roll": "254106007",
+    "e": "arkadip.das@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Expression, Purification, and Biophysical Characterization of KRAS.",
+    "d": "1. Expression and purification of the recombinant KRAS protein.\n2. Analysis of the Biophysical characteristics of the purified KRAS protein.",
+    "k": [
+      "Fermentation Technology",
+      "Molecular Biology",
+      "Genetic Engineering"
+    ],
+     
+    "ph": "1gZ3tVQy2tgQnX4JThmgA6vLgzSSD-W5z",
+    "cv": "130_P7C_uPOUNCZCUQRI6fcBS3_rQ7A7C"
+  },
+
+  // ========== Arnab Dey ==========
+  {
+    "n": "Arnab Dey",
+    "roll": "254106041",
+    "e": "arnab.dey@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Biological Effect of Karanjin on Aryl Hydrocarbon Receptor (AhR) in UVC-Exposed Human Melanoma Cells.",
+    "d": "This project investigates the effect of karanjin, a naturally occurring flavonoid, on aryl hydrocarbon receptor (AhR) regulation in UVC-exposed A375 melanoma cells. It aims to understand flavonoid-mediated modulation of cellular stress responses and its potential implications in melanoma cell biology.",
+    "k": [
+      "Molecular Biology",
+      "Cancer Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "18AqYb-CiCx-l78dWGxyJIFoJQ_TKQ_65",
+    "cv": "1-dkekFp2t5_A9jt3L15mPgiMiJ7xZo2Q"
+  },
+
+  // ========== Barun Rai ==========
+  {
+    "n": "Barun Rai",
+    "roll": "254106008",
+    "e": "barun.rai@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Molecular Cloning and Characterization of Citrus Tristeza Virus.",
+    "d": "",
+    "k": [
+      "Molecular Biology"
+    ],
+    "ph": "141Vr_dQl0gYTYdiGxdhNTZclu81LZp-9",
+    "cv": "1lAVnAxRCZmd9S1MS50VxPpUErWs-fjqt"
+  },
+
+  // ========== Chandresh Verma ==========
+  {
+    "n": "Chandresh Verma",
+    "roll": "254106103",
+    "e": "v.chandresh@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Bioengineering",
+    "t": "Exploring Network medicine: the concept of using bioinformatics, graph theory and metabolomics to study the biological significance and disease pathway study.",
+    "d": "",
+    "k": [
+      "Bioinformatics and Chemoinformatics"
+    ],
+    "ph": "19ZoHvJd4xYuBRAhXjWLkrucpvUxRQyG4",
+    "cv": "1NXFZIW347QNr3DK7tEF7QDJjHHIMTfkH"
+  },
+
+  // ========== Deborshi Aditya ==========
+  {
+    "n": "Deborshi Aditya",
+    "roll": "254106009",
+    "e": "a.deborshi@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Evaluation of Pongamia pinnata L. seed derived Karanjin as a potential antiviral against Duck Plague Virus.",
+    "d": "",
+    "k": [
+      "Computational Biology",
+      "Molecular Biology",
+      "Cell Biology",
+      "Virology and phytochemistry"
+    ],
+    "ph": "1gzuWR8BM1fWQPYQ2wkK5nXJlIEp0lfaP",
+    "cv": "1STTNJpnZR9GKaT8fAI8WspkSS6k-dV1-"
+  },
+
+  // ========== Hriddhi Bhattacharjee ==========
+  {
+    "n": "Hriddhi Bhattacharjee",
+    "roll": "254106011",
+    "e": "b.hriddhi@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "",
+    "d": "My MTech thesis project in Biotechnology investigates the anticancer efficacy and molecular mechanisms of the fungal metabolite chaetocin against triple-negative (MDA-MB-231) and hormone-receptor-positive (MCF-7) human breast cancer cell lines using an integrated in silico and in vitro approach.",
+    "k": [
+      "Computational Biology",
+      "Nanobiotechnology",
+      "Molecular Biology",
+      "Cancer Biology"
+    ],
+    "ph": "1NicGNmktjxeVyxp0t-1tRBvdIVaA1R4e",
+    "cv": "1vSLuYwqE-XTm3E-EfYeo9XQTYeUMMGz2"
+  },
+
+  // ========== Kaushani Mandal ==========
+  {
+    "n": "Kaushani Mandal",
+    "roll": "254106013",
+    "e": "m.Kaushani@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Cloning, expression and biochemical characterisation of a Carbohydrates active enzyme.",
+    "d": "",
+    "k": [
+      "Molecular Biology"
+    ],
+    "ph": "1QGSXDMwIAAikysaJP1-qKF6Treb38Gmi",
+    "cv": "1jEAS6thONzNSWSl57rvNUA_Fm_fg60GU"
+  },
+
+  // ========== Kumari Muskan ==========
+  {
+    "n": "Kumari Muskan",
+    "roll": "254106042",
+    "e": "k.muskan@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Overexpression and Purification of an N-Terminally Deleted Human Secretagogin (hSCGN) Construct and Molecular Dynamics Simulations of Its Calcium-Bound Form.",
+    "d": "My project focuses on the recombinant overexpression, purification, and structural investigation of an N-terminally deleted human Secretagogin (hSCGN) construct, a calcium-binding protein belonging to the EF-hand superfamily. Secretagogin is involved in calcium homeostasis and plays important roles in processes such as insulin secretion and intracellular signalling. The experimental work involves the expression of the recombinant protein in E. coli followed by attempts at purification and biophysical characterization using techniques such as Circular Dichroism (CD) spectroscopy and Dynamic Light Scattering (DLS). Alongside the experimental work, molecular dynamics simulations are performed using GROMACS to investigate the structural stability and conformational dynamics of calcium-bound hSCGN. The computational study aims to understand the influence of calcium binding on protein structure, flexibility, and stability, providing insights into the structural properties of Secretagogin.",
+    "k": [
+      "Computational Biology",
+      "Molecular Biology",
+      "Genetic Engineering",
+      "Structural Biology"
+    ],
+    "ph": "1TIadLrT7qqcPVcsqFov0JNsPj-BxrAL1",
+    "cv": "1E81XMhhEy3krm293Sn_GVdPk9hBK1yRn"
+  },
+
+  // ========== Lashika Goyal ==========
+  {
+    "n": "Lashika Goyal",
+    "roll": "254106014",
+    "e": "g.lashika@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Experimental characterisation of Nb-Bench predicted sequence against RNPS1 protein.",
+    "d": "",
+    "k": [
+      "Molecular Biology",
+      "Genetic Engineering",
+      "Bioprocess"
+    ],
+    "ph": "1q122333vxhDhyPHriBJaoVmPSh9Bzzeg",
+    "cv": "1jwysCVLPYlRtE2HDIYk2eRGRnaPkVcTi"
+  },
+
+  // ========== Manoj Karthick D ==========
+  {
+    "n": "Manoj Karthick D",
+    "roll": "254106016",
+    "e": "manoj.d@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "In-situ product recovery of Butanol: Recovery of Butanol from fermentation broth by using Gas stripping followed by adsorption - A hybrid In-situ recovery process.",
+    "d": "",
+    "k": [
+      "Computational Biology",
+      "Fermentation Technology"
+    ],
+    "ph": "1QZA120BUg06abgCLNS2AQSmrew9WVpVB",
+    "cv": "1mi9oZbiPT5JYayduM7ZLg16KWFnuOfYB"
+  },
+
+  // ========== Pooja Agarwal ==========
+  {
+    "n": "Pooja Agarwal",
+    "roll": "254106021",
+    "e": "a.pooja@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "",
+    "d": "My research project tests 8-hydroxyquinoline (8-HQ) as an antiviral against Newcastle disease virus (NDV). The virus is endemic in India and still causes outbreaks in vaccinated flocks, with 90-100% mortality in Northeast India. Vaccines do not treat infected birds and no antiviral is licensed, so the project repurposes 8-HQ, a metal-chelating compound with reported activity against viruses like HIV-1, herpesviruses, dengue and SARS-CoV-2. Its effect on NDV in chicken systems and its mechanism were unknown, which is the research gap.\n\nIn DF-1 cells, 8-HQ was non-cytotoxic below about 50 μM, so 10 μM was used for the assays. Treatment after infection worked best and reduced NDV N protein by about 50%, an effect that lasted up to 72 h. Co-treatment gave about 35%, and pre-treatment was not significant. With rNDV-GFP, flow cytometry showed about 25% lower viral load, and in 9-day-old embryonated eggs 8-HQ visibly reduced NDV-induced haemorrhagic lesions. Docking suggested N and HN as possible targets, which still needs experimental validation. Next steps are confirming the effect at the RNA and infectious-virus level, validating those targets, and testing in chickens.",
+    "k": [
+      "Molecular Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "1YNFdpMy5I4VocSSI-80x9qCtiYUZJhyb",
+    "cv": "1C1ohfq7kBKrFzPsVxpBXJ3yL_VXs7MUV"
+  },
+
+  // ========== Prajyol Kumar Charati ==========
+  {
+    "n": "Prajyol Kumar Charati",
+    "roll": "254106023",
+    "e": "c.prajyol@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "",
+    "d": "My research project investigates how the bacterial cell-division protein FtsZ is structurally organized and regulated by the ClpP protease system in pathogenic Leptospira interrogans serovar Copenhageni.",
+    "k": [
+      "Infection biology"
+    ],
+    "ph": "1ikSwQ8vT6LUVvkjE-KBjoNMYMpx0ch7x",
+    "cv": "1u1RA4WAsfUzjCHe-zaGiD9acmkK6P3aC"
+  },
+
+  // ========== Pravin Kumar B ==========
+  {
+    "n": "Pravin Kumar B",
+    "roll": "254106026",
+    "e": "b.pravin@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Biomaterials and Tissue Engineering.",
+    "d": "",
+    "k": [
+      "Computational Biology",
+      "Nanobiotechnology"
+    ],
+    "ph": "18vmbfJjlXxxpjPGJW0sIbLGv0LCv8eAi",
+    "cv": ""
+  },
+
+  // ========== RIA KASHYAP ==========
+  {
+    "n": "RIA KASHYAP",
+    "roll": "254106043",
+    "e": "r.kashyap@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Targeting MAPK signalling via nanotherapeutic approach in breast cancer cells.",
+    "d": "This study explores the potential of nanotherapeutic approaches to modulate MAPK signalling in breast cancer cells. It aims to investigate the therapeutic relevance of targeted nanocarrier-based delivery in regulating cancer-associated molecular pathways. The research further seeks to provide insights into the development of innovative strategies for breast cancer management.",
+    "k": [
+      "Nanobiotechnology",
+      "Cancer Biology"
+    ],
+    "ph": "1grTZhhKZYtmibO68qNtmjmlmGpgz45s9",
+    "cv": "1SuJYft55P33-fTBpMlHFFVpDa603AwAp"
+  },
+
+  // ========== Rishika Kanungo ==========
+  {
+    "n": "Rishika Kanungo",
+    "roll": "254106029",
+    "e": "k.rishika@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Computational evaluation of G-quadruplex structural stability and its application as a reporter probe for biosensing applications.",
+    "d": "",
+    "k": [
+      "Computational Biology"
+    ],
+    "ph": "1lQaCnSkSHbEYbhFJQ49ZRtG_GedvEECp",
+    "cv": "1gsV01tMKEWohTwg1ksTP1mtmQ0i97m6H"
+  },
+
+  // ========== RITU ==========
+  {
+    "n": "RITU SHARMA",
+    "roll": "254106109",
+    "e": "ritu.sharma@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Bioengineering",
+    "t": "Design optimization of PIP joint for index finger using FE analysis.",
+    "d": "",
+    "k": [
+      "Computational Biology",
+      "Biomedical devices",
+      "Pharma"
+    ],
+    "ph": "1HMbrSO3NnFQdNBQxsNMr6_IyBK6_Av-p",
+    "cv": "1YpoBNSp71lhDMkHRYVnjBv6GvxIHEH2v"
+  },
+
+  // ========== Sanchita Ajaykumar Shrivas ==========
+  {
+    "n": "Sanchita Ajaykumar Shrivas",
+    "roll": "254106031",
+    "e": "s.sanchita@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "",
+    "d": "Working on the delignification of lignocellulosic biomass using bacterial laccase from Bacillus drentensis to enhance saccharification and support bioethanol production. Evaluating different agricultural biomass substrates, conducting fermentation studies, and optimizing process parameters using statistical approaches. Assessing delignification efficiency, sugar release, and changes in biomass composition through biochemical and analytical techniques.",
+    "k": [
+      "Computational Biology",
+      "Fermentation Technology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "1obLUaYEZW5FxSxyISkDH5CbdvWb_-AQJ",
+    "cv": "1QSs17_DyaFeDrmi2_gMid7IKr1iQmcAS"
+  },
+
+  // ========== Saradha Meena M ==========
+  {
+    "n": "Saradha Meena M",
+    "roll": "254106032",
+    "e": "m.saradha@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Production of Bio-Butanol using low cost substrates and sustainable downstream process.",
+    "d": "- Substitute low cost substrates (Carbon and nitrogen source) for bio-butanol production\n- Perform batch fermentation and its scale up studies\n- Develop and optimize an sustainable, energy-efficient separation and purification process flow using software based (Aspen Plus) simulations\n- Perform the techno-economical analysis for the developed process",
+    "k": [
+      "Fermentation Technology",
+      "Bioprocessing (Process development and Downstream)"
+    ],
+    "ph": "1hMV2Ds0wiG0_acjtAXlAopM8iviTYCB2",
+    "cv": "1GwI5ZfSrNaNiivZ2L3rjg-9wcGxIQmKq"
+  },
+
+  // ========== Shreya Verma ==========
+  {
+    "n": "Shreya Verma",
+    "roll": "254106034",
+    "e": "v.shreya@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Examining the Impact of E1219V Mutations in SpCas9 on PAM Binding - A Computational Study.",
+    "d": "To use computer based molecular dynamics for studying the interactions and stability of the CRISPR-Cas9 complex after an amino acid mutation (E1219). Since this residue places a role in holding the base specific interactions of PAM recognition, understanding how it affects the local environment can potentially help expand the versatility of this genome editing tool. Aim is to mutate the charged glutamic acid (E) to uncharged hydrophobic ones (A, V, L, I) and perform free energy calculations to compare the energetics which play a role in the PAM binding.",
+    "k": [
+      "Computational Biology"
+    ],
+    "ph": "1KozHmXvEviwP3eg1aev_SytnpGC0qISr",
+    "cv": "11RHgNCB-aENxT6simqdyPVhuItfcbisv"
+  },
+
+  // ========== Shrimun Narayan M ==========
+  {
+    "n": "Shrimun Narayan M",
+    "roll": "254106035",
+    "e": "m.shrimun@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Medium chain fatty acids production from syngas by Clostridium carboxidivorans and Clostridium kluyveri in a single stage co-culture system.",
+    "d": "I'm exploring a greener way to make medium chain fatty acids (MCFAs), which are currently produced from fossil-based petrochemicals that add to greenhouse gas emissions. In my study, I used a co-culture of Clostridium carboxidivorans and Clostridium kluyveri to ferment syngas (CO, CO₂, H₂) into acetate and ethanol, which were then elongated to butyrate and caproate via reverse β-oxidation pathway. I optimised the pH conditions for optimal product formation and improved the production of MCFAs by using an inhibitor to limit undesirable reactions. Further, I will be exploring electro-fermentation approaches to improve gas utilization and MCFA productivity.",
+    "k": [
+      "Fermentation Technology",
+      "Genetic Engineering",
+      "Microbiology"
+    ],
+    "ph": "1EEBMR9Q0Xe1ZpZfP4wNGompcyBAHsUgH",
+    "cv": "1zFTG3DANsohFAUwvI-OSVTTL7U192qZl"
+  },
+
+  // ========== Sk Natasa ==========
+  {
+    "n": "Sk Natasa",
+    "roll": "254106036",
+    "e": "s.natasa@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "To investigate the alterations in actin-mitochondria dynamics upon SNCA expression in yeast cells.",
+    "d": "This project aims to investigate alterations in actin–mitochondrial dynamics upon α-synuclein (SNCA) expression in a yeast model of Parkinson’s disease. The study focuses on understanding the interaction between actin and Dnm1, a key regulator of mitochondrial fission, and how α-synuclein expression influences this interaction. It will examine changes in Dnm1 localization, expression, oligomerization, and mitochondrial morphology under different experimental conditions. The study will also investigate the involvement of Dnm1-associated receptor and adaptor proteins, including Fis1, Mdv1, and Caf4. Wild-type and A53T α-synuclein will be used to understand their effects on the actin–Dnm1 axis. Overall, the project aims to elucidate how α-synuclein expression alters the molecular regulation of mitochondrial dynamics in yeast cells.",
+    "k": [
+      "Molecular Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "18DHdc_yHXRQXtb8uVgep7_KnCGLFaciH",
+    "cv": "1iDWDUSosBwcwokH2ceZWfpJ-ZtBKjaoo"
+  },
+  // ========== Sourav Paul ==========
+  {
+    "n": "Sourav Paul",
+    "roll": "254106037",
+    "e": "Sourav.paul@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "p": [
+      { "t": "Machine Learning-based genotype prediction for Newcastle Disease Virus", "d": "" },
+      { "t": "Evolution Dynamics, Codon Usage Bias and Recombination in Newcastle Disease Virus", "d": "I am using computational biology and machine learning to solve key challenges in virology. My work focuses on predicting Newcastle Disease Virus genotypes with ML models. I am also studying its evolutionary dynamics, codon usage bias, and recombination patterns. By integrating sequence analysis with predictive algorithms, I aim to better understand viral evolution. This research helps improve surveillance and control strategies for NDV." } 
+    ],
+    "k": [
+      "Computational Biology", "Bioinformatics","Machine Learning", "Data Analysis", "Virology", "Systems Biology", "Mathematical Modeling"
+    ],
+    "ph": "1vWCqyXomtFrin349XnlW4HeBO0T2gYln",
+    "cv": "1uJs4m8XrL6Jl1b2khM0uxSqpd3baMtll"
+  },
+
+  // ========== Tanusha Gautam ==========
+  {
+    "n": "Tanusha Gautam",
+    "roll": "254106038",
+    "e": "tanusha.gautam@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "",
+    "d": "Working on L4-L5 Total Disc Replacement devices, made specifically for Indian female patients.",
+    "k": [
+      "Biomechanics"
+    ],
+    "ph": "1oFUk0C0AdHIKMmDqgYhpFOs_wAXQo4RF",
+    "cv": "17TtE5OMIw30F4X-iUVKFevCH4DOhPD3i"
+  },
+
+  // ========== UMESH VISHWAKARMA ==========
+  {
+    "n": "UMESH VISHWAKARMA",
+    "roll": "254106039",
+    "e": "umesh.vishwakarma@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Expression, Purification and Biophysical Characterisation of Ubiquitin.",
+    "d": "",
+    "k": [
+      "Computational Biology",
+      "Nanobiotechnology",
+      "Molecular Biology",
+      "Cell Biology",
+      "Genetic Engineering"
+    ],
+    "ph": "1wvNEYu3U2xxGFbzvyo0si8V_20hm3B9T",
+    "cv": "1MsR7WNXK0uLu6Nhz4qftqOyfHFhIDdym"
+  },
+
+  // ========== Virat Vaibhav ==========
+  {
+    "n": "Virat Vaibhav",
+    "roll": "254106040",
+    "e": "virat.vaibhav@iitg.ac.in",
+    "b": "2025-2027",
+    "s": "Biotechnology",
+    "t": "Molecular Investigation of FIKK Kinases to Develop PCR-Based Species-Specific Diagnosis of Malaria.",
+    "d": "",
+    "k": [
+      "Molecular Biology",
+      "Cancer Biology",
+      "Microbiology (Infectious Disease Biology)",
+      "Immunology"
+    ],
+    "ph": "1oZJutMMaiaS5_G3eMBWfEHLUWkbmNjcL",
+    "cv": "1VFHas0-LESvkHLhcT_K19c5uyl4qqYV0"
+  }
+
+];
+const thumb=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w192`;
+const C=R.map(r=>({name:r.n,roll:r.roll,email:r.e,batch:r.b,track:r.s,projects:(r.p&&r.p.length?r.p:((r.t&&r.t.trim())||(r.d&&r.d.trim())?[{t:r.t||"",d:r.d||""}]:[])).map(x=>({t:(x.t||"").trim(),d:(x.d||"").trim()})),kw:r.k,cv:r.cv?`https://drive.google.com/file/d/${r.cv}/view`:"",photos:r.ph?[thumb(r.ph),`https://lh3.googleusercontent.com/d/${r.ph}=w192`,`https://drive.google.com/uc?export=view&id=${r.ph}`,...(r.img?[r.img]:[])]:(r.img?[r.img]:[])})).sort((a,b)=>a.name.localeCompare(b.name));
+C.forEach(c=>{c.photo=c.photos[0]||AV;c.alts=c.photos.slice(1).join(" ")});
+C.forEach(c=>{c.project=c.projects.map(x=>x.t).join(" ");c.desc=c.projects.map(x=>x.d).join(" ")});
+const seen=new Map();C.forEach(c=>c.kw.forEach(k=>{const l=k.toLowerCase();if(!seen.has(l))seen.set(l,k)}));
+[...seen.values()].sort((a,b)=>a.localeCompare(b)).forEach(k=>{const o=document.createElement("option");o.value=k;$("kwl").appendChild(o)});
+function tg(a){return a.map(t=>`<button type="button" class="tag" data-q="${esc(t)}" aria-label="Filter by ${esc(t)}">${esc(t)}</button>`).join("")}
+function kws(a){const n=4;if(a.length<=n)return `<div class="tags">${tg(a)}</div>`;return `<div class="xp"><div class="tags sh">${tg(a.slice(0,n))}</div><div class="tags fu" hidden>${tg(a)}</div><button type="button" class="rm" data-l="Read more (+${a.length-n})" aria-expanded="false">Read more (+${a.length-n})</button></div>`}
+function dsc(t){if(!t)return "";const n=170;if(t.length<=n)return `<p class="desc">${esc(t)}</p>`;let c=t.slice(0,n);c=c.slice(0,Math.max(c.lastIndexOf(" "),100)).replace(/[\s,.;:\-]+$/,"");return `<p class="desc xp"><span><span class="sh">${esc(c)}…</span><span class="fu" hidden>${esc(t)}</span></span><button type="button" class="rm" data-l="Read more" aria-expanded="false">Read more</button></p>`}
+function card(c){return `<li><article class="card" aria-label="${esc(c.name)}">
+<div class="top"><img class="photo" src="${c.photo}" data-alts="${esc(c.alts)}" alt="" width="96" height="96" referrerpolicy="no-referrer" onerror="var a=(this.dataset.alts||'').split(' ').filter(Boolean),n=a.shift();this.dataset.alts=a.join(' ');if(n){this.src=n}else{this.onerror=null;this.src=AV}"><div><h3>${esc(c.name)}</h3><p class="meta">${esc(c.roll)} · ${esc(c.batch)}</p></div></div>
+${c.projects.map((x,i)=>`<div class="pj">${x.t?`<p class="proj">${c.projects.length>1?(i+1)+". ":""}${esc(x.t)}</p>`:""}${dsc(x.d)}</div>`).join("")}
+<dl><dt>Area of interest</dt><dd>${kws(c.kw)}</dd><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></dl>
+${c.cv?`<a class="cv" href="${esc(c.cv)}" target="_blank" rel="noopener" aria-label="View CV of ${esc(c.name)} (opens in new tab)">View CV</a>`:""}</article></li>`}
+// Related-space search (strict). Each topic below is a narrow area. A candidate belongs to a topic only with strong
+// evidence: 2+ different topic terms in their profile, or 1 term in their project title/keywords.
+// "Related profiles" = people NOT matching the search exactly but sharing a topic with it (max 4, best evidence first).
+// Edit or add topics freely.
+const TP={
+"Molecular & cell biology":["molecular biology","cell biology","cloning","expression","transcription","cell culture"],
+"Cancer biology":["cancer","tumor","tumour","melanoma","oncology"],
+"Genetic engineering":["genetic engineering","crispr","gene editing","genome"],
+"Computational biology":["computational","bioinformatics","chemoinformatics","docking","simulation","machine learning","systems biology","biostatistics","drug discovery"],
+"Bioprocess & fermentation":["fermentation","bioprocess","upstream","downstream","bioreactor"],
+"Nanobiotechnology":["nano","nanoparticle","nanocellulose"],
+"Microbiology & infection":["microbiology","virology","infection","viral","bacteria","pathogen","antimicrobial","immunology"],
+"Structural biology & proteins":["structural biology","protein","enzyme","purification"],
+"Devices & biosensors":["biosensor","biomedical devices","medical bioengineering","neuroengineering","biomechanics"]
+};
+const has=(h,t)=>t.length<=3?new RegExp("\\b"+t+"\\b").test(h):h.includes(t);
+C.forEach(c=>{c.hay=[c.name,c.project,c.desc,...c.kw].join(" ").toLowerCase();c.core=[c.project,...c.kw].join(" ").toLowerCase();
+ c.tp={};for(const T in TP){const hits=TP[T].filter(t=>has(c.hay,t));if(hits.length>=2||TP[T].some(t=>has(c.core,t)))c.tp[T]=hits.length}});
+function search(q,k,b2){
+ const t0=q||k;if(!t0)return{d:C.filter(c=>!b2||c.batch===b2),r:[],tp:[]};
+ const tk=q.split(/\s+/).filter(Boolean);
+ const d=C.filter(c=>(!b2||c.batch===b2)&&(!k||c.kw.some(x=>x.toLowerCase().includes(k)))&&tk.every(t=>c.hay.includes(t)));
+ let tops=Object.keys(TP).filter(T=>TP[T].some(t=>t.includes(t0)||(t0.length>=4&&t0.includes(t))));
+ // searching a person's name: show people working in that person's main area
+ if(!tops.length&&q&&d.length===1&&tk.every(t=>d[0].name.toLowerCase().includes(t))){tops=Object.keys(d[0].tp).sort((a,b)=>d[0].tp[b]-d[0].tp[a]).slice(0,1)}
+ const x=C.filter(c=>!d.includes(c)&&(!b2||c.batch===b2)).map(c=>{const m=tops.filter(T=>c.tp[T]!==undefined);return{c,m,s:m.reduce((a,T)=>a+10+c.tp[T],0)}}).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,4);
+ return{d,r:x.map(o=>o.c),tp:[...new Set(x.flatMap(o=>o.m))]};
+}
+// Live strength counts for the Why-hire section (computed from the candidate data above)
+(function(){const n=Ts=>C.filter(c=>Ts.some(T=>c.tp[T]!==undefined)).length;
+ const items=[[53,"M.Tech candidates (Batch 2025-2027): 43 in Biotechnology and 10 in Bioengineering."],
+ [n(["Molecular & cell biology","Cancer biology","Genetic engineering"]),"With interests in molecular and cell biology, cancer biology and genetic engineering."],
+ [n(["Computational biology"]),"Working in computational biology and bioinformatics."],
+ [n(["Bioprocess & fermentation","Nanobiotechnology"]),"Working in bioprocess, fermentation and nanobiotechnology."]];
+ $("proof").innerHTML=items.map(([k,t])=>`<li><strong>${k}</strong>${t}</li>`).join("")})();
+function render(){
+ const q=$("q").value.trim().toLowerCase(),k=$("kw").value.trim().toLowerCase(),{d,r,tp}=search(q,k,$("ba").value);
+ $("count").textContent=`${d.length} of ${C.length} candidates shown`+(r.length?` · ${r.length} related`:"");
+ [["Biotechnology","bt"],["Bioengineering","be"]].forEach(([T,id])=>{
+  const all=C.filter(c=>c.track===T).length,l=d.filter(c=>c.track===T),rl=r.filter(c=>c.track===T);
+  $("cnt-"+id).textContent=`${l.length} of ${all} shown`+(rl.length?` · ${rl.length} related`:"");
+  $("res-"+id).innerHTML=(l.length?l.map(card).join(""):(rl.length?"":`<li class="empty">No candidates match here. Try a broader search.</li>`))+(rl.length?`<li class="rel">Related profiles <span>(similar area: ${esc(tp.join(", "))})</span></li>`+rl.map(card).join(""):"");
+ });
+}
+["q","kw","ba"].forEach(i=>$(i).addEventListener("input",render));
+$("clr").onclick=()=>{$("q").value="";$("kw").value="";$("ba").value="";render();$("q").focus()};
+$("panes").addEventListener("click",e=>{
+ const m=e.target.closest(".rm");
+ if(m){const bx=m.parentElement,sh=bx.querySelector(".sh"),fu=bx.querySelector(".fu"),open=fu.hidden;fu.hidden=!open;sh.hidden=open;m.textContent=open?"Show less":m.dataset.l;m.setAttribute("aria-expanded",open);return}
+ const b=e.target.closest(".tag");if(b){$("kw").value=b.dataset.q;render();$("find").scrollIntoView()}});
+// ============================================================
+// DEPARTMENT CONTACTS
+// TO ADD someone: copy a line, paste it, change the values.
+// TO DELETE someone: remove that whole line.
+// Fields: g=group heading, r=role, n=name, e=email, t=phone
+// ============================================================
+const P=[
+  // ----- Faculty -----
+  {g:"Faculty", r:"Head of Department", n:"Dr. Utpal Bora", e:"ubora@iitg.ac.in", t:"+91 361 258-2215/3204"},
+  {g:"Faculty", r:"Faculty Coordinator for Placement", n:"Dr. Rajkumar P. Thummer", e:"fc1ccd@iitg.ac.in", t:"+91 7086867025"},
+  {g:"Faculty", r:"Department Faculty Representative", n:"Dr. Nitin Chaudhary", e:"chaudhary@iitg.ac.in", t:"+91 9435018315"},
+
+  // ----- Student Coordinators (add / edit names below) -----
+  {g:"CCD Contact", r:"Lead Student Coordinator", n:"Hitesh Arjunbhai Ramrakhiyani", e:"ahitesh@iitg.ac.in", t:"+91 9033551761"},
+  {g:"CCD Contact", r:"Student Coordinator (Industry Liaison)", n:"Amey Shriram Mindewar", e:"amindewar@iitg.ac.in", t:"+91 8856039412"},
+  {g:"CCD Contact", r:"Student Coordinator (Industry Liaison)", n:"Angela Anna Jossy", e:"angela@iitg.ac.in", t:"+91 8592061525"},
+
+  // ----- Department placement representatives -----
+  {g:"Department placement representatives", r:"Biotechnology", n:"Sourav Paul", e:"sourav.paul@iitg.ac.in / souravpaul1.618@gmail.com", t:"+91 7029208050"},
+  {g:"Department placement representatives", r:"Bioengineering", n:"Ritu Sharma", e:"ritu.sharma@iitg.ac.in", t:"+91 8824460138"}
+
+  
+];
+function formatEmail(e){
+  if(!e||e==="email@iitg.ac.in") return esc(e||"");
+  // Support multiple emails separated by " / "
+  return e.split(/\s*\/\s*/).map(part=>{
+    const m=part.trim();
+    return /@/.test(m)?`<a href="mailto:${esc(m)}">${esc(m)}</a>`:esc(m);
+  }).join(" / ");
+}
+$("ct").innerHTML=[...new Set(P.map(p=>p.g))].map(g=>`<h3 class="cg">${esc(g)}</h3><ul class="grid ctc">${P.filter(p=>p.g===g).map(p=>`<li class="card"><p class="role">${esc(p.r)}</p><p class="cn">${esc(p.n)}</p><p>${formatEmail(p.e)}</p><p>${/\d/.test(p.t)?`<a href="tel:${esc(p.t.replace(/[^\d+]/g,""))}">${esc(p.t)}</a>`:esc(p.t)}</p></li>`).join("")}</ul>`).join("");
+// ============================================================
+// ACHIEVEMENTS — Batch 2025-2027
+// Every box works the same way. One box = one category. Fields:
+//   cat  = category label        c = accent colour      t = box heading
+//   rows = list of students, each as ["Student name", "Event / organisation · year"]
+// TO ADD a student to a box: add another ["Name","Event"] line inside that box's rows [ ... ].
+// TO ADD a new box: copy one whole { ... } entry and edit it.
+// Entries below marked "placeholder" are not real - replace them.
+// ============================================================
+const A=[
+ {cat:"Best Poster Award", c:"#b35900", t:"", rows:[
+  ["Sourav Paul, IAVPHS (2026)."],
+  ["Deborshi Aditya, TRPHD (2026)."]
+ ]},
+ {cat:"Publication", c:"#0a5bd6", t:"", rows:[
+  ["Pooja Agarwal, 2 research papers (2026)."],
+  ["Sourav Paul, 1 research paper (PeerJ) and 1 review paper (Wiley) (2025)."]   // placeholder
+ ]},
+ {cat:"Fellowship or scholarship", c:"#06783D", t:"", rows:[
+  ["Sanchita Ajaykumar Shrivas, received the Pratibha- Eaton's Excellence Award (2026)." ]   // placeholder
+ ]}];
+$("agrid").innerHTML=A.map(a=>`<li><article class="ac" style="--c:${esc(a.c)}"><span class="cat">${esc(a.cat)}</span><h3>${esc(a.t)}</h3>${a.rows.map(r=>`<p class="who">${esc(r[0])}</p>${r[1]?`<p class="ev">${esc(r[1])}</p>`:""}`).join("")}</article></li>`).join("");
+render();
+</script>
+</body></html>
